@@ -272,6 +272,32 @@ const generated = flow;
 const RUNS = Number(process.env.ROUND_TRIP_RUNS ?? 3000);
 
 describe("commonmark round trip", { timeout: 120_000 }, () => {
+  it("keeps adjacent nested lists that start with thematic breaks", () => {
+    const rule = block(BLOCK_TYPES.thematicBreak, {});
+    const nested = (spread: boolean, children: BlockNode[]) =>
+      block(
+        BLOCK_TYPES.list,
+        { ordered: false, start: null, spread },
+        {
+          content: [
+            block(
+              BLOCK_TYPES.listItem,
+              { checked: null },
+              { content: children },
+            ),
+          ],
+        },
+      );
+    const second = block(
+      "paragraph",
+      {},
+      { inline: [{ type: "text", text: "*" }] },
+    );
+    check.roundTrip(
+      nested(true, [nested(false, [rule]), nested(true, [rule, second])]),
+    );
+  });
+
   it("keeps generated blocks through tree -> Markdown -> tree", () => {
     fc.assert(
       fc.property(generated, (node) => {
