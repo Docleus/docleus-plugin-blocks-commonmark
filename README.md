@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" /></a>
-  <img alt="Public preview in preparation" src="https://img.shields.io/badge/preview-0.0.13-cfcfcf?style=flat-square" />
+  <img alt="Public preview in preparation" src="https://img.shields.io/badge/preview-0.0.14-cfcfcf?style=flat-square" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square" />
   <a href="https://docleus.io"><img alt="Online documentation" src="https://img.shields.io/badge/docs-docleus.io-111111?style=flat-square" /></a>
 </p>
@@ -101,4 +101,4 @@ before 1.0.
 
 ## Compatibility
 
-Version `0.0.13` requires core and SDK `0.0.13` with matching `>=0.0.13 <0.0.14` manifest and SDK peer ranges. This core preserves adjacent nested lists that begin with thematic breaks. Use complete distribution `0.0.15` for the repaired editing and Markdown workflows.
+Version `0.0.14` supports core and SDK `0.0.13` through `0.0.14` with matching `>=0.0.13 <0.0.15` manifest and SDK peer ranges. Distribution `0.0.16` delivers the complete repaired source set and container.
